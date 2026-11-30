@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "canary": {
+      "type": "object",
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "weight": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "replicaCount": { "type": "integer", "minimum": 1 }
+      }
+    }
+  }
+}
