@@ -9,6 +9,10 @@ canary:
   enabled: false
   # Percent of requests routed to the canary by ingress-nginx.
   weight: 10
+  # Optional request header that forces a request to the canary; takes
+  # precedence over weight in ingress-nginx. Empty disables it.
+  header: ""
+  headerValue: always
   replicaCount: 1
   image:
     repository: nginxinc/nginx-unprivileged

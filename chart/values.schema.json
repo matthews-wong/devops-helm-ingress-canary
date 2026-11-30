@@ -7,6 +7,8 @@
       "properties": {
         "enabled": { "type": "boolean" },
         "weight": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "header": { "type": "string" },
+        "headerValue": { "type": "string", "minLength": 1 },
         "replicaCount": { "type": "integer", "minimum": 1 }
       }
     }
