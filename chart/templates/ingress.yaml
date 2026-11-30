@@ -11,6 +11,10 @@ metadata:
   annotations:
     nginx.ingress.kubernetes.io/canary: "true"
     nginx.ingress.kubernetes.io/canary-weight: {{ $.Values.canary.weight | quote }}
+    {{- with $.Values.canary.header }}
+    nginx.ingress.kubernetes.io/canary-by-header: {{ . | quote }}
+    nginx.ingress.kubernetes.io/canary-by-header-value: {{ $.Values.canary.headerValue | quote }}
+    {{- end }}
   {{- end }}
 spec:
   ingressClassName: {{ $.Values.ingress.className }}

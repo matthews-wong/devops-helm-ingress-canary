@@ -38,3 +38,10 @@ for track in stable canary; do
   [[ "$(grep -c "component: $track" <<<"$selectors")" == 1 ]] || fail "expected one Service selecting $track"
 done
 echo "ok:   each Service selects exactly one track"
+
+with_header="$(render --set canary.enabled=true --set canary.header=X-Canary)"
+grep -q 'canary-by-header: "X-Canary"' <<<"$with_header" || fail "canary.header not rendered"
+grep -q 'canary-by-header-value: "always"' <<<"$with_header" || fail "default header value not rendered"
+grep -q 'canary-by-header' <<<"$on" && fail "header annotation rendered without canary.header"
+render --set canary.weight=101 >/dev/null 2>&1 && fail "weight 101 accepted by schema"
+echo "ok:   header routing is opt-in and weight is bounded"
